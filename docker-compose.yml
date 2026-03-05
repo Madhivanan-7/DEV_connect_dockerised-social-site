@@ -1,0 +1,97 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: devconnect-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  auth-service:
+    build: ./services/auth-service
+    ports:
+      - '5001:5001'
+    env_file: .env
+    environment:
+      - PORT=5001
+      - MONGO_URI_AUTH=${MONGO_URI_AUTH}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  profile-service:
+    build: ./services/profile-service
+    ports:
+      - '5002:5002'
+    env_file: .env
+    environment:
+      - PORT=5002
+      - MONGO_URI_PROFILE=${MONGO_URI_PROFILE}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  post-service:
+    build: ./services/post-service
+    ports:
+      - '5003:5003'
+    env_file: .env
+    environment:
+      - PORT=5003
+      - MONGO_URI_POST=${MONGO_URI_POST}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  follow-service:
+    build: ./services/follow-service
+    ports:
+      - '5004:5004'
+    env_file: .env
+    environment:
+      - PORT=5004
+      - MONGO_URI_FOLLOW=${MONGO_URI_FOLLOW}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - '5005:5005'
+    env_file: .env
+    environment:
+      - PORT=5005
+      - MONGO_URI_NOTIFICATION=${MONGO_URI_NOTIFICATION}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  chat-service:
+    build: ./services/chat-service
+    ports:
+      - '5006:5006'
+    env_file: .env
+    environment:
+      - PORT=5006
+      - MONGO_URI_CHAT=${MONGO_URI_CHAT}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend/devconnect-web
+    ports:
+      - '3000:3000'
+    depends_on:
+      - auth-service
+      - profile-service
+      - post-service
+      - follow-service
+      - notification-service
+      - chat-service
+
+volumes:
+  mongo-data:
