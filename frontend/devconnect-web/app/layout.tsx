@@ -1,21 +1,17 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import Navbar from '../components/Navbar';
-import QueryProvider from '../lib/query-provider';
+import AppShell from '../components/AppShell';
 
 export const metadata: Metadata = {
   title: 'DevConnect',
-  description: 'Microservices-based developer social network'
+  description: 'Developer social network powered by microservices'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <QueryProvider>
-          <Navbar />
-          <main className="mx-auto max-w-5xl p-4">{children}</main>
-        </QueryProvider>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
