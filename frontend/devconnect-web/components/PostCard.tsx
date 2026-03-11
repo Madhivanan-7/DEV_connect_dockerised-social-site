@@ -1,13 +1,17 @@
+import { Post } from '../lib/api';
+
 interface PostCardProps {
-  content: string;
-  userId: string;
+  post: Post;
 }
 
-export default function PostCard({ content, userId }: PostCardProps) {
+export default function PostCard({ post }: PostCardProps) {
   return (
-    <div className="rounded bg-white p-4 shadow">
-      <p className="mb-2 text-sm text-slate-500">{userId}</p>
-      <p>{content}</p>
-    </div>
+    <article className="rounded-xl border border-slate-800 bg-slate-900 p-4 shadow-sm">
+      <div className="mb-3 flex items-center justify-between text-sm text-slate-400">
+        <span className="font-medium text-slate-200">@{post.userId}</span>
+        <span>{new Date(post.createdAt).toLocaleString()}</span>
+      </div>
+      <p className="whitespace-pre-wrap text-slate-100">{post.content}</p>
+    </article>
   );
 }
